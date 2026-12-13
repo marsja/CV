@@ -134,16 +134,18 @@ Available from DiVA Database:
 **21 peer-reviewed journal articles** (8 as first author; 1 as last
 author).
 
-1.  **Marsja**, E., Luccini, F., Stenbäck, V., Ingo, E., Danielsson, H.,
-    Dahlström, Ö., & Holmer, E. (Accepted). Internal Structure and
-    Measurement Invariance of the Swedish 12-Item Speech, Spatial, and
-    Qualities of Hearing Scale. *International Journal of Audiology*.
-
-2.  **Marsja**, E., Rodrigues, V., Mortazavi, A., & & Blomkvist, J.
+1.  **Marsja**, E., Rodrigues, V., Mortazavi, A., & & Blomkvist, J.
     (2027). Public transport for people with hearing impairment: A
     scoping review. *Journal of Transport & Health, 52*, 102454.
     <https://doi.org/10.1016/j.jth.2026.102454>
     ([PDF](https://drive.google.com/file/d/1Ec9miqeO2wU7uOoXzluMigdVlJJYZLVf/view?usp=drive_link))
+
+2.  **Marsja**, E., Luccini, F., Stenbäck, V., Ingo, E., Danielsson, H.,
+    Dahlström, Ö., & Holmer, E. (2026). Internal Structure and
+    Measurement Invariance of the Swedish 12-Item Speech, Spatial, and
+    Qualities of Hearing Scale. *International Journal of Audiology*,
+    1-11. <https://doi.org/10.1080/14992027.2026.2766638>
+    ([PDF](https://drive.google.com/file/d/1PDm9OhA6jUM0kBCAECKRW1heNR_zrfjq/view?usp=sharing))
 
 3.  Larsson, S., Danielsson, H., **Marsja**, E., & Sjörs Dahlman, A.
     (2026). Feasibility of Using Virtual Reality When Investigating
@@ -154,8 +156,8 @@ author).
 4.  Ning, R., **Marsja**, E., & Holmer, E. (2026). The association
     between fluid intelligence and speech-in-noise performance in
     hearing-aid users is moderated by masker type and intelligibility
-    criterion. *Journal of Speech, Language, and Hearing Research*,
-    1-10. <https://doi.org/10.1044/2026_jslhr-25-01028>
+    criterion. *Journal of Speech, Language, and Hearing Research,
+    69*(12), 1-10. <https://doi.org/10.1044/2026_jslhr-25-01028>
     ([PDF](https://drive.google.com/file/d/1kv_2JQTxy-GMHlXq8YTSwUTRN8K1VDWw/view?usp=drive_link))
 
 5.  **Marsja**, E., Signoret, C., & Stenbäck, V. (2026). The digital
@@ -513,7 +515,7 @@ Meetings and Listening Effort. Presentation for the Hearing Clinics
 
 ## Peer Review
 
-**27 peer reviews completed for the following journals:**
+**28 peer reviews completed for the following journals:**
 
 Acta Psychologica; American Journal of Audiology; Attention, Perception,
 & Psychophysics; Auditory Perception & Cognition; BMC Psychology; BMC

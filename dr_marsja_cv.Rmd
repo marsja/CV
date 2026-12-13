@@ -10,7 +10,7 @@ output:
   word_document: default
 email: erik@marsja.se
 fontawesome: yes
-geometry: margin=1.2in
+geometry: margin=1.2in  
 phone: +4670-36 33 662
 subparagraph: yes
 github: marsja
@@ -1068,37 +1068,30 @@ writeLines(
 
 ### Teaching
 
-```{r, echo=FALSE, message=FALSE, results='hide', warning=FALSE}
+```{r teaching-data, include=FALSE}
 library(dplyr)
 
-datadir = "./Data/teachinghours2.csv"
+t.hours <- readxl::read_excel(
+  "./Data/teaching_hours.xlsx",
+  sheet = "teaching"
+)
 
+# Avkommentera om planerad undervisning från VT 2027 ska utelämnas:
+t.hours <- filter(t.hours, Year <= 2026)
 
-insertRow <- function(existingDF, newrow, r) {
-  existingDF[seq(r+1,nrow(existingDF)+1),] <- existingDF[seq(r,nrow(existingDF)),]
-  existingDF[r,] <- newrow
-  existingDF
-}
-t.hours <- read.csv(datadir, sep = ',', row.names=NULL)
-t.hours$Period <- with(t.hours, paste(Semester, Year, sep=' '))
-table.data <- t.hours %>% 
-  select(Period, Subject, Type, Clock.Hours, Course.and.Program, Level, Language)
-dups <- duplicated(table.data[,1]) | duplicated(table.data[,1])
-table.data[which(dups),]$Period <- ' '
+total.teaching <- sum(t.hours$`Clock Hours`, na.rm = TRUE)
 
-total.teaching <- sum(table.data$Timmar)
-
-total.teaching <- sum(table.data$Clock.Hours)
-
-#Creating empty rows.. i hope
-idx.dups <- which(!dups[-1])
-idx.adder <- 0
-for(index in 1:length(idx.dups)){
-  row <-idx.dups[index]+idx.adder
-  ifelse(index == 1, newdata <- table.data, newdata <- newdata)
-  newdata <- insertRow(newdata, ' ',row+1)
-  idx.adder = idx.adder + 1
-}
+newdata <- t.hours |>
+  arrange(Year, match(Semester, c("VT", "HT and VT", "HT"))) |>
+  mutate(
+    Period = paste(Semester, Year),
+    Period = if_else(duplicated(Period), "", Period)
+  ) |>
+  select(
+    Period, Subject, Type, `Clock Hours`,
+    `Course/Program` = `Course and Program`,
+    Level, Language, University
+  )
 ```
 
 Primarily in:
@@ -1641,27 +1634,61 @@ An introduction to R statistical programming language - presented to senior rese
 -   Organizer of the monthly HEAD/DRD Seminar Series (e.g., contacting and inviting national and international researchers, booking tickets and accommodation)
 -   Elected chairperson of the Ph.D. students Council of the Department of Psychology, Umeå University.
 
-\newpage
+\clearpage
+\begingroup
 \pagestyle{empty}
+\ifdefined\Lpagenumber
+  \renewcommand{\Lpagenumber}{}
+\fi
+\begin{landscape}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\newlength{\CVTeachingWidth}
+\setlength{\CVTeachingWidth}{\dimexpr\linewidth-16\tabcolsep-1pt\relax}
 
 
-```{r, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
-#library(knitr)
-#library(kableExtra)
-library(flextable)
+```{r teaching-table, echo=FALSE, results='asis', message=FALSE}
+tab <- kableExtra::kbl(
+  newdata,
+  format = "latex",
+  longtable = TRUE,
+  booktabs = TRUE,
+  row.names = FALSE,
+  caption = "Teaching responsibilities",
+  linesep = ""
+) |>
+  kableExtra::row_spec(0, bold = TRUE) |>
+  kableExtra::kable_styling(latex_options = "repeat_header") |>
+  kableExtra::footnote(
+    general = paste0(
+      "Total clock hours: ", total.teaching,
+      ". UG = Undergraduate, G = Graduate, ",
+      "VT = Spring term, HT = Autumn term, * = two courses."
+    ),
+    general_title = "",
+    footnote_as_chunk = TRUE,
+    threeparttable = TRUE
+  )
 
-# Column names
-colnames(newdata) <- c("Period", "Subject", "Type", "Clock Hours",
-          "Course/Program", "Level", "Language")
-kableExtra::kbl(newdata, longtable= T, format="latex", caption='Teaching responsibilities - an overview of type of teaching, hours, etc.', booktabs=TRUE) %>%
- kableExtra::column_spec(c(2, 3, 5), width = "5cm") %>%
-  kableExtra::kable_styling(latex_options = "repeat_header") %>%
-  kableExtra::landscape() %>%
-  kableExtra::footnote(paste(' Total of clock hours:', total.teaching, ', UG = Undergraduate, G = Graduate, VT = Spring term, HT = autumn term, * = two courses.', sep = ' '), threeparttable = T)
+widths <- c("0.09", "0.14", "0.17", "0.08",
+            "0.28", "0.05", "0.07", "0.12")
+align <- c("raggedright", "raggedright", "raggedright", "raggedleft",
+           "raggedright", "centering", "centering", "raggedright")
 
-teach_tab <- flextable(newdata) %>%
-   add_footer_lines(paste(' Total of clock hours:', total.teaching, ', UG = Undergraduate, G = Graduate, VT = Spring term, HT = autumn term, * = two courses.', sep = ' ')) %>%
-  set_caption(caption = "Teaching responsibilities - an overview of type of teaching, hours, etc.") 
+colspec <- paste0(
+  ">{\\", align, "\\arraybackslash}p{",
+  widths, "\\CVTeachingWidth}",
+  collapse = ""
+)
 
-# teach_tab
+tex <- strsplit(as.character(tab), "\n", fixed = TRUE)[[1]]
+i <- which(startsWith(trimws(tex), "\\begin{longtable}"))
+stopifnot(length(i) == 1L)
+
+tex[i] <- paste0("\\begin{longtable}[c]{", colspec, "}")
+writeLines(tex)
 ```
+
+\end{landscape}
+\endgroup

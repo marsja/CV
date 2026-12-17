@@ -42,7 +42,7 @@ People in the transport system, Swedish National Road and Transport
 Research Institute, Linköping, Sweden. Working 80% of a full-time
 position.
 
-Jan 2022–Nov 2021 — **Postdoctoral Researcher**
+Jan 2022–Nov 2022 — **Postdoctoral Researcher**
 
 Disability Research Division, Department of Behavioural Sciences and
 Learning (IBL), Linköping University.

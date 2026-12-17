@@ -26,7 +26,12 @@ accompanying data files.
 
 ## Positions
 
-Jan 2023–present — **Assistant Professor**
+Dec 2026–present — **Associate Professor (tenured)**
+
+Disability Research Division, Department of Behavioural Sciences and
+Learning (IBL), Linköping University.
+
+Jan 2023–Dec 2026 — **Assistant Professor**
 
 Disability Research Division, Department of Behavioural Sciences and
 Learning (IBL), Linköping University.
